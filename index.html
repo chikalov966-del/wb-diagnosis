@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WB Диагноз — интерактивный гайд по рекламе</title>
+  <meta name="description" content="WB Диагноз — интерактивная диагностика рекламы Wildberries: симптомы → причины → проверка → решения." />
+
+  <!-- Fonts (optional). If you want fully offline, remove these two lines. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #07060d;
+      --bg2:#090716;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --muted2: rgba(255,255,255,.56);
+      --accent: #6f2cff;
+      --accent2:#9b5cff;
+      --ok:#7CFF9B;
+      --warn:#FFD27C;
+      --bad:#FF7C9D;
+      --shadow: 0 24px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 24px;
+      --ring: 0 0 0 4px rgba(111,44,255,.16);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(111,44,255,.28), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(155,92,255,.18), transparent 55%),
+        radial-gradient(900px 500px at 50% 120%, rgba(111,44,255,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+    }
+
+    a{color:inherit}
+
+    .container{width:min(1120px, calc(100% - 40px)); margin:0 auto;}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,6,13,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 240px;
+    }
+
+    .logo{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(111,44,255,.95), rgba(111,44,255,.55));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 12px 30px rgba(111,44,255,.18);
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .brand-title{font-weight: 900; letter-spacing:.2px; line-height:1.05;}
+    .brand-sub{color: var(--muted2); font-size: 12px; margin-top: 2px;}
+
+    .tools{display:flex; align-items:center; gap:10px; flex: 1; justify-content:flex-end;}
+
+    .search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      min-width: min(520px, 52vw);
+      box-shadow: 0 18px 40px rgba(0,0,0,.30);
+    }
+
+    .search input{
+      width:100%;
+      background: transparent;
+      border:none;
+      outline:none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .chipbtn{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(111,44,255,.40);
+      background: linear-gradient(180deg, rgba(111,44,255,.18), rgba(111,44,255,.06));
+      color: rgba(255,255,255,.90);
+      font-weight: 800;
+      cursor:pointer;
+      user-select:none;
+    }
+    .chipbtn:hover{filter: brightness(1.05)}
+    .chipbtn:focus{outline:none; box-shadow: var(--ring)}
+
+    header.hero{padding: 30px 0 18px;}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(111,44,255,.22), rgba(111,44,255,.10));
+      border: 1px solid rgba(111,44,255,.35);
+      color: rgba(255,255,255,.90);
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    h1{
+      margin: 16px 0 10px;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.6px;
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .meta-card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .meta-title{color: var(--muted2); font-size: 12px; text-transform: uppercase; letter-spacing: .9px;}
+    .meta-value{margin-top:6px; font-weight: 900;}
+
+    .layout{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap: 14px;
+      padding-bottom: 46px;
+    }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+
+    .panel-head{
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .panel h2{margin:0; font-size: 16px; font-weight: 900;}
+    .hint{color: var(--muted2); font-size: 13px;}
+
+    .toc{
+      padding: 10px;
+    }
+
+    .toc a{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      text-decoration:none;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      color: rgba(255,255,255,.86);
+    }
+
+    .toc a:hover{
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.10);
+    }
+
+    .toc .tag{
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(111,44,255,.35);
+      background: linear-gradient(180deg, rgba(111,44,255,.20), rgba(111,44,255,.06));
+      color: rgba(255,255,255,.86);
+      white-space: nowrap;
+    }
+
+    .toc .small{font-size: 12px; color: var(--muted2); padding: 6px 10px 10px;}
+
+    .accordion{display:flex; flex-direction:column; gap: 12px; padding: 12px;}
+
+    details.item{
+      border-radius: var(--radius2);
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+
+    details.item[open]{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
+      border-color: rgba(255,255,255,.16);
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    details.item > summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      user-select:none;
+    }
+
+    details.item > summary::-webkit-details-marker{display:none;}
+
+    .leftsum{display:flex; align-items:center; gap: 10px; min-width: 0;}
+
+    .num{
+      width: 30px; height: 30px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      font-size: 12px;
+      background: rgba(111,44,255,.18);
+      border: 1px solid rgba(111,44,255,.35);
+      color: rgba(255,255,255,.92);
+      flex: 0 0 auto;
+    }
+
+    .item-title{
+      font-weight: 900;
+      letter-spacing: .2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 64ch;
+    }
+
+    .pill{
+      font-size: 11px;
+      color: rgba(255,255,255,.86);
+      border: 1px solid rgba(111,44,255,.45);
+      background: linear-gradient(180deg, rgba(111,44,255,.22), rgba(111,44,255,.08));
+      padding: 7px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .caret{
+      width: 28px; height: 28px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+      transition: transform .15s ease;
+    }
+    details[open] .caret{transform: rotate(180deg)}
+
+    .content{padding: 0 14px 14px;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-top: 10px;
+    }
+
+    .card{
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      padding: 14px;
+    }
+
+    .card h3{margin: 0 0 8px; font-size: 13px; letter-spacing: .2px; font-weight: 900; color: rgba(255,255,255,.92);}
+    .card p,.card li,.card ol{color: rgba(255,255,255,.78); line-height: 1.6; font-size: 14px;}
+    .card ul,.card ol{margin: 8px 0 0 18px;}
+
+    .callout{
+      grid-column: 1 / -1;
+      border: 1px solid rgba(111,44,255,.35);
+      background: linear-gradient(180deg, rgba(111,44,255,.18), rgba(255,255,255,.06));
+    }
+
+    .shots{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    figure.shot{
+      margin:0;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      overflow:hidden;
+      background: rgba(0,0,0,.25);
+    }
+
+    figure.shot img{width:100%; height:auto; display:block;}
+
+    figure.shot figcaption{
+      padding: 10px 10px;
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .checklist{
+      list-style:none;
+      padding:0;
+      margin: 8px 0 0;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+
+    .checklist li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.10);
+    }
+
+    .box{
+      width: 18px; height: 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.04);
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .muted{color: var(--muted2)}
+
+    .footer{
+      margin-top: 14px;
+      padding: 12px;
+    }
+
+    .footer-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(111,44,255,.55);
+      background: linear-gradient(180deg, rgba(111,44,255,.92), rgba(111,44,255,.62));
+      color: white;
+      font-weight: 900;
+      text-decoration:none;
+      white-space: nowrap;
+      cursor:pointer;
+    }
+
+    .btn:hover{filter: brightness(1.05)}
+    .btn:focus{outline:none; box-shadow: var(--ring)}
+
+    .kbd{
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .note{
+      font-size: 13px;
+      color: var(--muted2);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px){
+      .layout{grid-template-columns: 1fr;}
+      .search{min-width: 0; width:100%}
+      .tools{justify-content:stretch}
+      .brand{min-width: 0}
+      .meta{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .shots{grid-template-columns: 1fr}
+      .topbar-inner{flex-direction:column; align-items:stretch}
+      .footer-card{flex-direction:column; align-items:flex-start}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .caret{transition:none}
+    }
+  
+    /* --- Enhancements: checklist copy + notes --- */
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+    .smallbtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      font-weight: 900;
+      cursor:pointer;
+      user-select:none;
+    }
+    .smallbtn:hover{filter: brightness(1.06)}
+    .smallbtn:focus{outline:none; box-shadow: var(--ring)}
+
+    .notes-input{
+      width:100%;
+      min-height: 140px;
+      resize: vertical;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.88);
+      padding: 12px 12px;
+      line-height: 1.55;
+      font-size: 14px;
+      outline: none;
+    }
+    .notes-input:focus{box-shadow: var(--ring); border-color: rgba(111,44,255,.45)}
+
+    .tiny{font-size: 12px; color: var(--muted2); line-height: 1.55; margin-top: 8px;}
+
+    .toast{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 100;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(7,6,13,.72);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      color: rgba(255,255,255,.92);
+      font-weight: 800;
+      display:none;
+      max-width: min(420px, calc(100% - 32px));
+    }
+    .toast.show{display:block; animation: toastIn .14s ease-out;}
+    @keyframes toastIn{from{transform: translateY(8px); opacity:.0;} to{transform: translateY(0); opacity:1;}}
+
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+          <div class="brand-title">WB Диагноз</div>
+          <div class="brand-sub">интерактивная диагностика рекламы</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <div class="search" role="search">
+          <span class="kbd">Ctrl</span><span class="kbd">K</span>
+          <input id="q" type="search" placeholder="Поиск по веткам: CTR, ACOS, выкуп, мусорные запросы…" aria-label="Поиск" />
+        </div>
+        <button class="chipbtn" id="expandAll" type="button">Раскрыть</button>
+        <button class="chipbtn" id="collapseAll" type="button">Свернуть</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="container hero">
+    <div class="badge">Лид-магнит • Бесплатно • Версия 1.0</div>
+    <h1>Диагностика рекламы WB: симптом → причина → действие</h1>
+    <p class="subtitle">
+      Выбирай симптом, раскрывай ветку и действуй по шагам. Структура каждой ветки: <b>Причины → Проверка → Решение → Частые ошибки → Скрины → Чек-лист</b>.
+      Добавляй свои скриншоты в папку <span class="kbd">assets/</span> и вставляй путь в блок «Скрины».
+    </p>
+
+    <div class="meta">
+      <div class="meta-card">
+        <div class="meta-title">Формат</div>
+        <div class="meta-value">Аккордеон + поиск</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-title">Цель</div>
+        <div class="meta-value">быстро найти узкое место</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-title">Как дополнять</div>
+        <div class="meta-value">текст + скрины кейсов</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- LEFT: TOC -->
+    <aside class="panel" aria-label="Навигация">
+      <div class="panel-head">
+        <h2>Ветки</h2>
+        <div class="hint"><span id="count">12</span> шт • фильтр по поиску</div>
+      </div>
+      <div class="toc">
+        <div class="small">Нажми — откроется нужная ветка</div>
+        <div id="tocLinks"></div>
+        <div class="note">
+          Подсказка: нажми <span class="kbd">Ctrl</span> + <span class="kbd">K</span> для фокуса в поиске.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: ACCORDION -->
+    <section class="panel" aria-label="Диагноз">
+      <div class="panel-head">
+        <h2>Симптомы и решения</h2>
+        <div class="hint">Открыта только одна ветка (как по FAQ)</div>
+      </div>
+
+      <div class="accordion" id="accordion">
+
+        <!-- 1 -->
+        <details class="item" data-title="Есть показы, нет кликов (CTR низкий)" data-tags="ctr клики обложка выдача фото цена скидка">
+          <summary>
+            <div class="leftsum">
+              <div class="num">1</div>
+              <div class="item-title">Есть показы, нет кликов (CTR низкий)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Креатив</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Нерелевантные показы: запрос слишком широкий, товар «не про это».</li>
+                  <li>Первое фото проигрывает выдаче (контраст, читаемость, «вкусность», отсутствие понятного товара).</li>
+                  <li>Цена/скидка/доставка визуально хуже конкурентов на первой странице.</li>
+                  <li>Рейтинг/отзывы слабее соседей в выдаче.</li>
+                  <li>Несовпадение ожиданий по запросу (материал/посадка/назначение).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Сравни CTR по фразам/группам: где CTR близок к нулю — там семантика или обложка.</li>
+                  <li>Открой выдачу по топ-фразам и сделай «скрин-полку»: ты + 10 ближайших конкурентов.</li>
+                  <li>Сопоставь: цена, скидка, доставка, рейтинг, отзывы, первое фото.</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Режь широкие/информационные фразы, усиливай точные коммерческие.</li>
+                  <li>Сделай 2–3 варианта первого фото и тестируй 24–72 часа.</li>
+                  <li>Проверь «коридор цен» и протестируй мягкий стимул: купон/акция.</li>
+                  <li>Усиль доверие: ответы на вопросы, фото покупателей, работа с отзывами.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Лить бюджет на широкие запросы «чтобы были показы».</li>
+                  <li>Мелкий текст на обложке — в выдаче не читается и портит фото.</li>
+                  <li>Менять сразу всё и не понимать, что именно сработало.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Вставь свои скриншоты (примерные пути ниже).</p>
+                <div class="shots">
+                  <figure class="shot">
+                    <img src="assets/01-ctr/metrics.png" alt="Метрики CTR" onerror="this.style.display='none'" />
+                    <figcaption>01-ctr/metrics.png — отчёт: показы/клики/CTR по фразам</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <img src="assets/01-ctr/serp.png" alt="Выдача" onerror="this.style.display='none'" />
+                    <figcaption>01-ctr/serp.png — выдача по ключу: ты среди конкурентов</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Убраны широкие/мусорные фразы с нулевым CTR.</span></li>
+                  <li><span class="box"></span><span>Сделано 2–3 варианта первого фото и проведён тест.</span></li>
+                  <li><span class="box"></span><span>Цена/скидка/доставка конкурентны относительно выдачи.</span></li>
+                  <li><span class="box"></span><span>Рейтинг/отзывы не «убивают» клики (есть план работы).</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2 -->
+        <details class="item" data-title="Есть клики, нет заказов (CR низкий)" data-tags="cr конверсия корзина карточка фото отзывы цена">
+          <summary>
+            <div class="leftsum">
+              <div class="num">2</div>
+              <div class="item-title">Есть клики, нет заказов (CR низкий)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Конверсия</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Трафик «не тот»: кликнули из любопытства, но товар не подходит.</li>
+                  <li>Карточка не убеждает: мало деталей/фактуры/комплектации.</li>
+                  <li>Цена выше ожиданий без объяснения «за что платят».</li>
+                  <li>Нет доверия: мало отзывов/низкий рейтинг/нет ответов на вопросы.</li>
+                  <li>Логистика/сроки/восприятие доставки ухудшают решение о покупке.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Определи место провала: клики → корзина или корзина → заказ.</li>
+                  <li>Сравни карточку с 3 лидерами выдачи: фото, инфографика, ценность, отзывы.</li>
+                  <li>Прочитай 20 последних отзывов и выпиши повторяющиеся боли.</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Доработай «после клика»: детали/фактура/размеры/комплектация + ответы на возражения.</li>
+                  <li>Упакуй ценность: производство/материал/контроль качества (если актуально).</li>
+                  <li>Почисти семантику: оставляй запросы, которые реально отражают товар.</li>
+                  <li>Усиль доверие: фото покупателей, ответы бренда, FAQ.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Лечить CR ставками/бюджетом — это лечит показы, а не убеждение.</li>
+                  <li>Игнорировать отзывы и повторяющиеся жалобы.</li>
+                  <li>Слабый контент для «премиум»: 3 фото без деталей.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Примеры: воронка, карточка «до/после», отзывы.</p>
+                <div class="shots">
+                  <figure class="shot"><img src="assets/02-cr/funnel.png" alt="Воронка" onerror="this.style.display='none'" /><figcaption>02-cr/funnel.png — клики → корзина → заказ</figcaption></figure>
+                  <figure class="shot"><img src="assets/02-cr/card-before-after.png" alt="Карточка" onerror="this.style.display='none'" /><figcaption>02-cr/card-before-after.png — карточка до/после</figcaption></figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Понятно, где провал: до корзины или после корзины.</span></li>
+                  <li><span class="box"></span><span>Добавлены фото деталей/фактуры/размеров/комплектации.</span></li>
+                  <li><span class="box"></span><span>Закрыт вопрос «почему дороже» (ценность + доказательства).</span></li>
+                  <li><span class="box"></span><span>Отсечены запросы, приводящие «пустые клики».</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3 -->
+        <details class="item" data-title="Есть заказы, но низкий выкуп" data-tags="выкуп возвраты качество размер цвет ожидания">
+          <summary>
+            <div class="leftsum">
+              <div class="num">3</div>
+              <div class="item-title">Есть заказы, но низкий выкуп</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Качество</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Несовпадение ожиданий: цвет/фактура/размер/толщина/реальный вид.</li>
+                  <li>Ошибки размерной сетки, нет замеров, непонятна посадка.</li>
+                  <li>Качество/брак/упаковка.</li>
+                  <li>Слишком широкий трафик: «заказ на примерку».</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Собери типовые причины возвратов из отзывов/вопросов.</li>
+                  <li>Сверь фото/описание с реальным товаром: где «обман ожиданий».</li>
+                  <li>Проверь размерную сетку: реальные замеры партии + фото посадки.</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Уточни ожидания: честные фото фактуры/цвета, замеры на фото, посадка на модели.</li>
+                  <li>Отсечь широкие запросы, которые дают много возвратов.</li>
+                  <li>Внедрить чек-лист качества/упаковки, уменьшить брак и повреждения.</li>
+                  <li>В описании честно указать особенности (плотность, эластичность, уход).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Пытаться «дожать выкуп» скидкой вместо исправления ожиданий/качества.</li>
+                  <li>Утаивать нюансы (маломерит/просвечивает) — потом возвраты и минус доверие.</li>
+                  <li>Не тестировать размерную сетку на реальных покупателях.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Отзывы/возвраты, размерная сетка, пример замеров.</p>
+                <div class="shots">
+                  <figure class="shot"><img src="assets/03-buyout/reviews.png" alt="Отзывы" onerror="this.style.display='none'" /><figcaption>03-buyout/reviews.png — типовые причины возвратов</figcaption></figure>
+                  <figure class="shot"><img src="assets/03-buyout/size.png" alt="Размеры" onerror="this.style.display='none'" /><figcaption>03-buyout/size.png — замеры и размерная таблица</figcaption></figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Есть реальные замеры и понятная размерная сетка.</span></li>
+                  <li><span class="box"></span><span>Фото фактуры/цвета «как в жизни» добавлены.</span></li>
+                  <li><span class="box"></span><span>Отсечены запросы/размещения, дающие возвраты.</span></li>
+                  <li><span class="box"></span><span>Внедрён чек-лист качества/упаковки.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4 -->
+        <details class="item" data-title="CPC растёт, заказы не растут" data-tags="cpc ставки аукцион конкуренция структура кампаний">
+          <summary>
+            <div class="leftsum">
+              <div class="num">4</div>
+              <div class="item-title">CPC растёт, заказы не растут</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Ставки</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Выросла конкуренция (аукцион), ставки давят вверх.</li>
+                  <li>Покупаются «дорогие» места без пропорционального CR.</li>
+                  <li>Слишком широкая семантика: клики дорогие и пустые.</li>
+                  <li>Карточка не тянет текущую цену клика (CR слабый).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Разложи по сегментам: точные/тёплые/широкие и сравни CPC, CR, стоимость заказа.</li>
+                  <li>Найди, где CPC растёт сильнее: фразы/группы/размещения.</li>
+                  <li>Сравни период к периоду: вырос CPC и одновременно упал CTR или CR?</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Перестрой структуру: отдельные группы «ядро» и «тест» + лимиты на тест.</li>
+                  <li>Режь то, что не даёт заказов по адекватной стоимости, сохраняй рабочие фразы.</li>
+                  <li>Параллельно улучшай CTR/CR — это главный рычаг, а не только ставки.</li>
+                  <li>Введи правила: отключать фразы без заказов после N кликов (по нише).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Поднимать ставки «пока не пойдут заказы» без улучшения карточки.</li>
+                  <li>Отключать всё подряд из-за роста CPC, убивая рабочие фразы.</li>
+                  <li>Не разделять тёплые и широкие запросы.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Фразы: CPC/клики/заказы/стоимость заказа; структура кампаний; динамика.</p>
+                <div class="shots">
+                  <figure class="shot"><img src="assets/04-cpc/keywords.png" alt="Ключи" onerror="this.style.display='none'" /><figcaption>04-cpc/keywords.png — отчёт по фразам</figcaption></figure>
+                  <figure class="shot"><img src="assets/04-cpc/structure.png" alt="Структура" onerror="this.style.display='none'" /><figcaption>04-cpc/structure.png — ядро/тест/широкие</figcaption></figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Фразы разделены на ядро/широкие/тест, есть лимиты.</span></li>
+                  <li><span class="box"></span><span>Есть порог отключения: N кликов без заказа.</span></li>
+                  <li><span class="box"></span><span>Оптимизация ведётся по стоимости заказа, а не только по CPC.</span></li>
+                  <li><span class="box"></span><span>Параллельно улучшается CTR/CR (фото/карточка/ценность).</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 5 -->
+        <details class="item" data-title="ACOS/ДРР высокий" data-tags="acos дрр маржинальность юнит экономика стоимость заказа">
+          <summary>
+            <div class="leftsum">
+              <div class="num">5</div>
+              <div class="item-title">ACOS/ДРР высокий</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Экономика</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Низкая маржинальность или неверно посчитанная себестоимость.</li>
+                  <li>Стоимость заказа выше допустимого порога.</li>
+                  <li>Продажи идут по низкомаржинальным вариациям/размерам.</li>
+                  <li>Не учтён выкуп/возвраты — реальная экономика хуже отчёта.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Посчитай юнит-экономику: маржа на SKU и допустимый ДРР.</li>
+                  <li>Сравни стоимость заказа с допустимой.</li>
+                  <li>Разложи ДРР по фразам/группам/SKU: где «пожиратели бюджета».</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Поставь «потолок ДРР» по каждому SKU и управляй от него.</li>
+                  <li>Отключи/урежь то, что стабильно выше потолка; оставь окно на тест улучшений CR.</li>
+                  <li>Подними CR (карточка/отзывы/контент) — это сильнее ставок влияет на ДРР.</li>
+                  <li>Раздели кампании: запуск (допускаешь выше ДРР) и поддержка (строго).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Смотреть средний ДРР по кампании, не видя, что 20% фраз съедают 80% бюджета.</li>
+                  <li>Не учитывать выкуп/возвраты в реальной экономике.</li>
+                  <li>Резко рубить рекламу без плана — потеря продаж и позиций.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Юнит-экономика, разрез по фразам и по SKU.</p>
+                <div class="shots">
+                  <figure class="shot"><img src="assets/05-acos/unit-economy.png" alt="Юнит-экономика" onerror="this.style.display='none'" /><figcaption>05-acos/unit-economy.png — расчёт потолка ДРР</figcaption></figure>
+                  <figure class="shot"><img src="assets/05-acos/by-keywords.png" alt="По фразам" onerror="this.style.display='none'" /><figcaption>05-acos/by-keywords.png — фразы/стоимость заказа/ДРР</figcaption></figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Для каждого SKU есть потолок ДРР и он реалистичен.</span></li>
+                  <li><span class="box"></span><span>Есть разрез: фразы/группы/SKU — видно «пожирателей бюджета».</span></li>
+                  <li><span class="box"></span><span>Кампании разделены: запуск vs поддержка.</span></li>
+                  <li><span class="box"></span><span>Учтён выкуп/возвраты в оценке эффективности.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 6 -->
+        <details class="item" data-title="Мусорные запросы / нецелевые показы" data-tags="мусорные запросы нерелевантные показы семантика стоп слова">
+          <summary>
+            <div class="leftsum">
+              <div class="num">6</div>
+              <div class="item-title">Мусорные запросы / нецелевые показы</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Семантика</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Слишком широкие ключи или автоподбор без ограничений.</li>
+                  <li>Карточка «тянет» в нерелевант из-за характеристик/формулировок.</li>
+                  <li>Смешаны разные кластеры запросов в одной группе.</li>
+                  <li>Система подбирает похожие формулировки, но смысл другой.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Проверка</h3>
+                <ol>
+                  <li>Отсортируй поисковые фразы по расходу и кликам без заказа.</li>
+                  <li>Ручная проверка смысла: «я бы купил это по этому запросу?»</li>
+                  <li>Проверь карточку: категория/характеристики/тексты — нет ли «магнитов мусора».</li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>Решение</h3>
+                <ul>
+                  <li>Сужай семантику: оставляй коммерческие запросы с ясным намерением.</li>
+                  <li>Разделяй кластеры по группам: ядро/расширение/тест.</li>
+                  <li>Введи регулярную чистку (каждые 3–7 дней).</li>
+                  <li>Веди список стоп-смыслов (типовые нерелевантные слова/темы).</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Частые ошибки</h3>
+                <ul>
+                  <li>Гнаться за охватом, а потом удивляться мусору.</li>
+                  <li>Чистить только по кликам, игнорируя показы нерелеванта.</li>
+                  <li>Не фиксировать стоп-смыслы и наступать на те же грабли.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3>Скрины</h3>
+                <p class="muted">Список фраз, карточка/характеристики, примеры кластеров.</p>
+                <div class="shots">
+                  <figure class="shot"><img src="assets/06-trash/keywords.png" alt="Фразы" onerror="this.style.display='none'" /><figcaption>06-trash/keywords.png — расход → клики → заказы</figcaption></figure>
+                  <figure class="shot"><img src="assets/06-trash/card-triggers.png" alt="Триггеры" onerror="this.style.display='none'" /><figcaption>06-trash/card-triggers.png — что притягивает мусор</figcaption></figure>
+                </div>
+              </div>
+
+              <div class="card callout">
+                <h3>Чек-лист</h3>
+                <ul class="checklist">
+                  <li><span class="box"></span><span>Есть правило чистки по порогу кликов без заказа.</span></li>
+                  <li><span class="box"></span><span>Кластеры разделены, тест ограничен бюджетом.</span></li>
+                  <li><span class="box"></span><span>Карточка не содержит «магнитов» нерелевантных смыслов.</span></li>
+                  <li><span class="box"></span><span>Ведётся список стоп-смыслов и он обновляется.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 7 -->
+        <details class="item" data-title="Реклама даёт заказы, но органика не растёт" data-tags="органика позиции ранжирование доля рекламы ключи">
+          <summary>
+            <div class="leftsum">
+              <div class="num">7</div>
+              <div class="item-title">Реклама даёт заказы, но органика не растёт</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill">Органика</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="grid">
+              <div class="card">
+                <h3>Причины</h3>
+                <ul>
+                  <li>Рекламные заказы не дают эффекта (низкий выкуп/плохие поведенческие).</li>
+                  <li>Рекламные запросы не совпадают с теми, что хочешь качать в органике.</li>
+                  <li>Карточка не закрепляет спрос: без рекламы конверсия слабая.</li>
+       
